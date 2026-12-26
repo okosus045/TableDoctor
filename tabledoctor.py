@@ -125,6 +125,11 @@ def detect_format(path:Path,encoding='auto',delimiter='auto',max_bytes=MAX_BYTES
             # A consistent multi-column shape outvotes incidental punctuation. Do not use any row values in evidence.
             ranked=sorted(eligible,key=lambda item:(item[1]['matching_rows'],item[1]['consistency'],item[1]['modal_columns']),reverse=True)
             chosen_delim=ranked[0][0]
+            # Quoted multiline fields can be split into extra apparent records
+            # by another delimiter; high support alone cannot disambiguate.
+            plausible=[name for name,c in eligible if c['matching_rows']>=1 and c['consistency']>=0.9]
+            if len(plausible)>1:
+                notes.append('Multiple plausible delimiters in sample; choose the source delimiter explicitly before export.')
             if len(ranked)>1 and (ranked[0][1]['matching_rows'],ranked[0][1]['consistency'])==(ranked[1][1]['matching_rows'],ranked[1][1]['consistency']):
                 notes.append('Multiple plausible delimiters in sample; manually confirm the chosen format before export.')
             if ranked[0][1]['matching_rows']<2:notes.append('Only one multi-column sample record; delimiter confidence is limited.')

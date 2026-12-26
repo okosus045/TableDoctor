@@ -42,12 +42,16 @@ Exit codes: audit `0` complete and no ragged records, `1` incomplete or ragged; 
 - Formula-like cells are identified conservatively from leading `=`, `+`, `-`, `@`, full-width counterparts, whitespace/control prefixes and leading tabs/newlines. Negative numbers can be flagged intentionally. Escape mode prefixes an apostrophe and quotes all output fields, but **no CSV export can guarantee how every spreadsheet or importer will interpret data**. Treat untrusted spreadsheet data cautiously and review before opening. This utility never executes formulas. NUL-containing cells are counted; normalized export refuses them rather than silently modifying contents.
 - File size, record count, field size (1 MiB) and column count (1,024) limits bound the audit. It processes logical CSV records with standard double-quote rules, not arbitrary spreadsheet formats or every CSV dialect. The export stages a complete new copy, rechecks source metadata, and publishes without overwriting existing files (hard-link publication when available, exclusive-copy fallback on filesystems without links). The latter is not atomic; it attempts to remove its own partial file on failure and reports cleanup problems. Power loss may leave a staging file. No guarantee against concurrent edits or all filesystem changes; close source writers first.
 
+## Ambiguous delimiter safety
+
+If more than one candidate delimiter gives a consistently multi-column sample, the tool requires an explicit source delimiter before masking/splitting/export as appropriate. A wrong delimiter can turn quoted multiline cells into additional records; a larger sample-record count is not proof of the correct dialect. Choose the actual source delimiter and repeat inspection/preview.
+
 ## Tests
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
-32 tests: Linux/Python 3.12 **31 passed**, one real native-window smoke test skipped (cloud has no display). Real CLI and synthetic table fixtures verify encodings/delimiters, CSV quoting and multiline fields, row lengths, duplicates, privacy, formula escaping, ragged policies, new-file-only export, cancellation and source-change handling. Windows/macOS and GUI rendering have not been verified here; CI matrix included.
+33 tests: Linux/Python 3.12 **32 passed**, one real native-window smoke test skipped (cloud has no display). Real CLI and synthetic table fixtures verify encodings/delimiters, CSV quoting and multiline fields, row lengths, duplicates, privacy, formula escaping, ragged policies, new-file-only export, cancellation and source-change handling. Windows/macOS and GUI rendering have not been verified here; CI matrix included.
 
 MIT license.
