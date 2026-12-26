@@ -83,6 +83,15 @@ class TableTests(unittest.TestCase):
         self.text('a,b\n');self.assertTrue(self.audit()['format']['notes']);
         with self.assertRaises(td.InputError):td.safe_export(self.src,self.dest)
         td.safe_export(self.src,self.dest,delimiter='comma');self.assertTrue(self.dest.exists())
+    def test_ambiguous_multiline_delimiter_blocks_auto_export(self):
+        self.src.write_text('name;label,secret\nalice,"PRIVATE_ONE;part1\nPRIVATE_TWO;part2"\nbob,"PRIVATE_THREE;part3\nPRIVATE_FOUR;part4"\n',encoding='utf-8')
+        report=self.audit()
+        self.assertTrue(any('Multiple plausible delimiters' in note for note in report['format']['notes']))
+        with self.assertRaises(td.InputError):td.safe_export(self.src,self.dest)
+        self.assertFalse(self.dest.exists())
+        result=td.safe_export(self.src,self.dest,delimiter='comma')
+        self.assertEqual(result['records_written'],3)
+        self.assertEqual(self.output_rows()[1],['alice','PRIVATE_ONE;part1\nPRIVATE_TWO;part2'])
     def test_nul_cells_refuse_export(self):
         self.text('a,b\nfoo\x00,x\n');r=self.audit(encoding='utf-8',delimiter='comma');self.assertEqual(r['nul_cells'],1)
         with self.assertRaises(td.InputError):td.safe_export(self.src,self.dest,encoding='utf-8',delimiter='comma')
