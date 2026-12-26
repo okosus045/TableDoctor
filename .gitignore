@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+normalized.csv
+normalized.tsv
+tabledoctor-report.json
+.tabledoctor-*.tmp
