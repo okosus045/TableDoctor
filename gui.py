@@ -26,27 +26,27 @@ class App:
         s=ttk.Style(self.root);s.theme_use('clam');s.configure('.',font=FONT,background=BG,foreground=TEXT,bordercolor=BORDER)
         s.configure('TFrame',background=BG);s.configure('Panel.TFrame',background=PANEL);s.configure('TLabel',background=BG,foreground=TEXT);s.configure('Title.TLabel',font=('Segoe UI',26,'bold'));s.configure('Sub.TLabel',foreground=MUTED);s.configure('Accent.TLabel',foreground=ACCENT,font=('Segoe UI',10,'bold'))
         s.configure('Card.TLabel',background=PANEL,foreground=TEXT,font=('Segoe UI',13,'bold'));s.configure('Panel.TLabel',background=PANEL,foreground=TEXT);s.configure('Muted.TLabel',background=PANEL,foreground=MUTED,font=('Segoe UI',9));s.configure('Summary.TLabel',background=PANEL,foreground=ACCENT,font=('Segoe UI',12,'bold'))
-        s.configure('TCombobox',fieldbackground=BG,background=BORDER,foreground=TEXT,arrowcolor=TEXT,padding=6);s.map('TCombobox',fieldbackground=[('readonly',BG)],foreground=[('readonly',TEXT)])
+        s.configure('TCombobox',fieldbackground=BG,background=BORDER,foreground=TEXT,arrowcolor=TEXT,padding=3);s.map('TCombobox',fieldbackground=[('readonly',BG)],foreground=[('readonly',TEXT)])
         s.configure('TCheckbutton',background=PANEL,foreground=TEXT,indicatorcolor=BG);s.map('TCheckbutton',background=[('active',PANEL)],indicatorcolor=[('selected',ACCENT)])
-        s.configure('TButton',background=BORDER,foreground=TEXT,borderwidth=0,padding=(11,8));s.map('TButton',background=[('active','#486171'),('disabled',PANEL)],foreground=[('disabled',MUTED)])
+        s.configure('TButton',background=BORDER,foreground=TEXT,borderwidth=0,padding=(11,4));s.map('TButton',background=[('active','#486171'),('disabled',PANEL)],foreground=[('disabled',MUTED)])
         s.configure('Primary.TButton',background=ACCENT,foreground=BG,font=('Segoe UI',10,'bold'));s.map('Primary.TButton',background=[('active','#8aebd8'),('disabled',BORDER)],foreground=[('disabled',MUTED)])
-        s.configure('Treeview',background=BG,fieldbackground=BG,foreground=TEXT,borderwidth=0,rowheight=29);s.configure('Treeview.Heading',background=BORDER,foreground=TEXT,font=('Segoe UI',9,'bold'),padding=6);s.map('Treeview',background=[('selected','#365f63')],foreground=[('selected',TEXT)])
-        s.configure('TNotebook',background=PANEL,borderwidth=0);s.configure('TNotebook.Tab',background=PANEL,foreground=MUTED,padding=(12,7));s.map('TNotebook.Tab',background=[('selected',BORDER)],foreground=[('selected',TEXT)])
+        s.configure('Treeview',background=BG,fieldbackground=BG,foreground=TEXT,borderwidth=0,rowheight=26);s.configure('Treeview.Heading',background=BORDER,foreground=TEXT,font=('Segoe UI',9,'bold'),padding=6);s.map('Treeview',background=[('selected','#365f63')],foreground=[('selected',TEXT)])
+        s.configure('TNotebook',background=PANEL,borderwidth=0);s.configure('TNotebook.Tab',background=PANEL,foreground=MUTED,padding=(12,4));s.map('TNotebook.Tab',background=[('selected',BORDER)],foreground=[('selected',TEXT)])
         s.configure('Horizontal.TProgressbar',troughcolor=BORDER,background=ACCENT,bordercolor=BORDER)
 
     def layout(self):
-        main=ttk.Frame(self.root,padding=(22,18));main.pack(fill='both',expand=True);main.columnconfigure(0,weight=2);main.columnconfigure(1,weight=4);main.rowconfigure(2,weight=1)
+        main=ttk.Frame(self.root,padding=(18,10));main.pack(fill='both',expand=True);main.columnconfigure(0,weight=2);main.columnconfigure(1,weight=4);main.rowconfigure(2,weight=1)
         head=ttk.Frame(main);head.grid(row=0,column=0,columnspan=2,sticky='ew');ttk.Label(head,text='TableDoctor',style='Title.TLabel').pack(side='left');ttk.Label(head,text='LOCAL TABLE AUDIT   /   '+core.VERSION,style='Accent.TLabel').pack(side='right')
-        ttk.Label(main,text='Find table format and quality problems without uploading or modifying the original.',style='Sub.TLabel').grid(row=1,column=0,columnspan=2,sticky='w',pady=(4,16))
-        left=ttk.Frame(main,style='Panel.TFrame',padding=16);left.grid(row=2,column=0,sticky='nsew',padx=(0,7));left.columnconfigure(0,weight=1);left.columnconfigure(1,weight=1)
+        ttk.Label(main,text='Find table format and quality problems without uploading or modifying the original.',style='Sub.TLabel').grid(row=1,column=0,columnspan=2,sticky='w',pady=(4,8))
+        left=ttk.Frame(main,style='Panel.TFrame',padding=10);left.grid(row=2,column=0,sticky='nsew',padx=(0,7));left.columnconfigure(0,weight=1);left.columnconfigure(1,weight=1)
         ttk.Label(left,text='01   Input table',style='Card.TLabel').grid(row=0,column=0,columnspan=2,sticky='w')
-        self.choose=ttk.Button(left,text='Choose CSV / TSV…',style='Primary.TButton',command=self.browse);self.choose.grid(row=1,column=0,columnspan=2,sticky='ew',pady=(11,5));ttk.Label(left,textvariable=self.file,style='Muted.TLabel',wraplength=285).grid(row=2,column=0,columnspan=2,sticky='w')
+        self.choose=ttk.Button(left,text='Choose CSV / TSV…',style='Primary.TButton',command=self.browse);self.choose.grid(row=1,column=0,columnspan=2,sticky='ew',pady=(6,3));ttk.Label(left,textvariable=self.file,style='Muted.TLabel',wraplength=285).grid(row=2,column=0,columnspan=2,sticky='w')
         self.label(left,'Encoding',3,0);self.label(left,'Delimiter',3,1)
         ttk.Combobox(left,textvariable=self.encoding,values=core.ENCODINGS,state='readonly',width=10).grid(row=4,column=0,sticky='ew',padx=(0,4));ttk.Combobox(left,textvariable=self.delimiter,values=['auto',*core.DELIMITERS],state='readonly',width=10).grid(row=4,column=1,sticky='ew',padx=(4,0))
         ttk.Checkbutton(left,text='First record is header',variable=self.header).grid(row=5,column=0,columnspan=2,sticky='w',pady=(8,0))
         self.audit_button=ttk.Button(left,text='Audit table',style='Primary.TButton',command=self.start_audit);self.audit_button.grid(row=6,column=0,columnspan=2,sticky='ew',pady=(9,0))
         self.cancel_button=ttk.Button(left,text='Cancel operation',command=self.stop,state='disabled');self.cancel_button.grid(row=7,column=0,columnspan=2,sticky='ew',pady=(6,0))
-        ttk.Separator(left,orient='horizontal').grid(row=8,column=0,columnspan=2,sticky='ew',pady=16)
+        ttk.Separator(left,orient='horizontal').grid(row=8,column=0,columnspan=2,sticky='ew',pady=6)
         ttk.Label(left,text='03   Normalized copy',style='Card.TLabel').grid(row=9,column=0,columnspan=2,sticky='w')
         self.label(left,'Output delimiter',10,0);self.label(left,'Output encoding',10,1)
         ttk.Combobox(left,textvariable=self.outdel,values=list(core.DELIMITERS),state='readonly',width=10).grid(row=11,column=0,sticky='ew',padx=(0,4));ttk.Combobox(left,textvariable=self.outenc,values=['utf-8-sig','utf-8'],state='readonly',width=10).grid(row=11,column=1,sticky='ew',padx=(4,0))
@@ -55,9 +55,9 @@ class App:
         ttk.Label(left,text='Default output escapes possible spreadsheet formulas and refuses ragged rows. No data is truncated. Export re-audits the source.',style='Muted.TLabel',wraplength=285).grid(row=14,column=0,columnspan=2,sticky='w',pady=(9,6))
         self.export_button=ttk.Button(left,text='Export new table…',style='Primary.TButton',command=self.export,state='disabled');self.export_button.grid(row=15,column=0,columnspan=2,sticky='ew',pady=(5,0))
         self.report_button=ttk.Button(left,text='Save aggregate report…',command=self.save_report,state='disabled');self.report_button.grid(row=16,column=0,columnspan=2,sticky='ew',pady=(6,0))
-        ttk.Label(left,text='No original file changes. Reports contain counts and indexes, not row values.',style='Muted.TLabel',wraplength=285).grid(row=17,column=0,columnspan=2,sticky='w',pady=(10,0))
+        ttk.Label(left,text='No original file changes. Reports contain counts and indexes, not row values.',style='Muted.TLabel',wraplength=285).grid(row=17,column=0,columnspan=2,sticky='w',pady=(5,0))
 
-        right=ttk.Frame(main,style='Panel.TFrame',padding=16);right.grid(row=2,column=1,sticky='nsew',padx=(7,0));right.columnconfigure(0,weight=1);right.rowconfigure(4,weight=1)
+        right=ttk.Frame(main,style='Panel.TFrame',padding=10);right.grid(row=2,column=1,sticky='nsew',padx=(7,0));right.columnconfigure(0,weight=1);right.rowconfigure(4,weight=1)
         ttk.Label(right,text='02   Quality report',style='Card.TLabel').grid(row=0,column=0,sticky='w');ttk.Label(right,textvariable=self.summary,style='Summary.TLabel',wraplength=550).grid(row=1,column=0,sticky='w',pady=(8,2));ttk.Label(right,textvariable=self.format,style='Muted.TLabel',wraplength=550).grid(row=2,column=0,sticky='w',pady=(2,7))
         self.progress=ttk.Progressbar(right,mode='indeterminate');self.progress.grid(row=3,column=0,sticky='ew',pady=(4,10))
         book=ttk.Notebook(right);book.grid(row=4,column=0,sticky='nsew');self.book=book
@@ -69,14 +69,14 @@ class App:
         self.issues=self.tree_box(issues,[('record','RECORD',95),('line','END LINE',95),('expected','EXPECTED',95),('actual','ACTUAL',95)])
         self.issues.tag_configure('bad',foreground=BAD)
         self.preview_button=ttk.Button(sample,text='Reveal first rows locally…',command=self.preview,state='disabled');self.preview_button.pack(anchor='w',pady=(0,7));self.sample=self.text_box(sample,10);self.set_text(self.sample,'Hidden by default. Reveal explicitly to see up to 8 rows / 20 columns, with each cell shortened to 200 characters. Values may be sensitive.')
-        ttk.Label(main,textvariable=self.status,style='Accent.TLabel',wraplength=850).grid(row=3,column=0,columnspan=2,sticky='w',pady=(12,0))
+        ttk.Label(main,textvariable=self.status,style='Accent.TLabel',wraplength=850).grid(row=3,column=0,columnspan=2,sticky='w',pady=(6,0))
 
     def label(self,parent,text,row,col):ttk.Label(parent,text=text,style='Muted.TLabel').grid(row=row,column=col,sticky='w',padx=(4,0) if col==1 else (0,0),pady=(9,3))
     def text_box(self,parent,height):
         frame=ttk.Frame(parent);frame.pack(fill='both',expand=True);frame.columnconfigure(0,weight=1);frame.rowconfigure(0,weight=1)
-        text=tk.Text(frame,bg=BG,fg=TEXT,relief='flat',wrap='word',padx=10,pady=9,font=FONT,height=height,state='disabled');scroll=ttk.Scrollbar(frame,orient='vertical',command=text.yview);text.configure(yscrollcommand=scroll.set);text.grid(row=0,column=0,sticky='nsew');scroll.grid(row=0,column=1,sticky='ns');return text
+        text=tk.Text(frame,bg=BG,fg=TEXT,relief='flat',wrap='word',padx=10,pady=9,font=FONT,width=45,height=height,state='disabled');scroll=ttk.Scrollbar(frame,orient='vertical',command=text.yview);text.configure(yscrollcommand=scroll.set);text.grid(row=0,column=0,sticky='nsew');scroll.grid(row=0,column=1,sticky='ns');return text
     def tree_box(self,parent,cols):
-        frame=ttk.Frame(parent);frame.pack(fill='both',expand=True);frame.columnconfigure(0,weight=1);frame.rowconfigure(0,weight=1);tree=ttk.Treeview(frame,columns=[a for a,_,_ in cols],show='headings',height=10)
+        frame=ttk.Frame(parent);frame.pack(fill='both',expand=True);frame.columnconfigure(0,weight=1);frame.rowconfigure(0,weight=1);tree=ttk.Treeview(frame,columns=[a for a,_,_ in cols],show='headings',height=6)
         for key,title,width in cols:tree.heading(key,text=title);tree.column(key,width=width,minwidth=40)
         vs=ttk.Scrollbar(frame,orient='vertical',command=tree.yview);hs=ttk.Scrollbar(frame,orient='horizontal',command=tree.xview);tree.configure(yscrollcommand=vs.set,xscrollcommand=hs.set);tree.grid(row=0,column=0,sticky='nsew');vs.grid(row=0,column=1,sticky='ns');hs.grid(row=1,column=0,sticky='ew');return tree
     @staticmethod
